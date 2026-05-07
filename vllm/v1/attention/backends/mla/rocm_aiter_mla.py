@@ -235,7 +235,7 @@ class AiterMLAMetadataBuilder(MLACommonMetadataBuilder[AiterMLAMetadata]):
         # Expand block_table entries into per-token flat indices.
         # When kernel_block_size=1, this degrades to a direct copy (identical
         # to the original _copy_page_indices_kernel).
-        # When kernel_block_size=K>1, block_table entry b covering K tokens
+        # When kernel_block_size=K>1, block table entry b covering K tokens
         # gets expanded to flat indices b*K, b*K+1, ..., b*K+(K-1).
         _expand_page_indices_kernel[(num_reqs,)](
             self.paged_kv_indices,
@@ -396,7 +396,6 @@ class AiterMLAHelper:
     """
 
     _AITER_MIN_MLA_HEADS: Final = 16
-    _AITER_UNSUPPORTED_HEADS = [32]
 
     @staticmethod
     def check_num_heads_validity(num_heads: int):
@@ -420,9 +419,6 @@ class AiterMLAHelper:
 
     @staticmethod
     def get_mla_padded_q(num_heads: int, q: torch.Tensor) -> torch.Tensor:
-        assert num_heads not in AiterMLAHelper._AITER_UNSUPPORTED_HEADS, (
-            f"unsupported head_num: {num_heads}"
-        )
         return (
             q
             if num_heads >= AiterMLAHelper._AITER_MIN_MLA_HEADS

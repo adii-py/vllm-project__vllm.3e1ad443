@@ -309,7 +309,7 @@ def prepare_fp8_moe_layer_for_marlin(
             tensor_list.append(marlin_scales)
 
         scales = torch.cat([x.unsqueeze(0) for x in tensor_list], 0)
-        if input_dtype != torch.float8_e4m3fn:
+        if input_dtype == torch.float8_e4m3fn:
             scales = fp8_fused_exponent_bias_into_scales(scales)
         return scales
 

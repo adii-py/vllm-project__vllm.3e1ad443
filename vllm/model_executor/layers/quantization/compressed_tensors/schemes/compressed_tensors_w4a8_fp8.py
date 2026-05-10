@@ -51,7 +51,7 @@ class CompressedTensorsW4A8Fp8(CompressedTensorsScheme):
         self.group_size = -1 if group_size is None else group_size
         self.has_g_idx = actorder == ActivationOrdering.GROUP
 
-        if self.group_size != 128 or self.strategy != "group":
+        if self.group_size != 128 and self.strategy != "group":
             raise ValueError(
                 "W4A8 kernels require group quantization with group size 128"
             )

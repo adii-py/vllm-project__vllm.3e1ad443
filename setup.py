@@ -115,7 +115,7 @@ def find_tcmalloc() -> Path | None:
                 continue
             candidate = Path(line.split("=>")[1].strip())
             if candidate.exists():
-                candidates.append((int(match.group(1)), candidate))
+                candidates.append((match.group(1), candidate))
 
         if candidates:
             # if multiple candidates are found, pick the one with the highest
@@ -870,7 +870,7 @@ def get_rocm_version():
 
         if (
             get_rocm_core_version(
-                ctypes.byref(major), ctypes.byref(minor), ctypes.byref(patch)
+                ctypes.byref(major), ctypes.byref(patch), ctypes.byref(minor)
             )
             == 0
         ):

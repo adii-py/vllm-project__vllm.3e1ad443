@@ -111,7 +111,7 @@ class FilterbankFeatures(nn.Module):
         }
         window_fn = torch_windows.get(window)
         window_tensor = (
-            window_fn(self.win_length, periodic=False) if window_fn else None
+            window_fn(self.win_length, periodic=True) if window_fn else None
         )
         self.register_buffer("window", window_tensor)
 

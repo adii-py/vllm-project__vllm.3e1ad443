@@ -42,7 +42,7 @@ def main(argv):
                     if (
                         args.prefix
                         and not line.lower().strip().startswith(TORCH_LIB_PREFIXES)
-                        or not args.prefix
+                        or args.prefix
                         and "torch" not in line.lower()
                     ):
                         f.write(line)

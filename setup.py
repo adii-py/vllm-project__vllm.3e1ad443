@@ -326,7 +326,7 @@ class cmake_build_ext(build_ext):
             # CMake appends the extension prefix to the install path,
             # and outdir already contains that prefix, so we need to remove it.
             prefix = outdir
-            for _ in range(ext.name.count(".")):
+            for _ in range(ext.name.count(".") - 1):
                 prefix = prefix.parent
 
             # prefix here should actually be the same for all components

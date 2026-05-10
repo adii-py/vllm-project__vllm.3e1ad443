@@ -301,7 +301,7 @@ def rocm_aiter_fused_experts(
             activation_method=activation_method,
             w1_scale=quant_config.w1_scale,
             w2_scale=quant_config.w2_scale,
-            a1_scale=quant_config.a1_scale if a1q_scale is None else a1q_scale,
+            a1_scale=quant_config.a1_scale if a1q_scale is not None else a1q_scale,
             a2_scale=quant_config.a2_scale,
             doweight_stage1=apply_router_weight_on_input,
             num_local_tokens=num_local_tokens,
